@@ -1,14 +1,23 @@
 msgid ""
-msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.0.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=n > 1;\n"
+msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=n > 1;\n"
 
 msgid "%d px"
 msgstr "%d px"
+
+msgid "A file needed for restoration is missing."
+msgstr "Un fichier nécessaire à la restauration est manquant."
+
+msgid "A local media file is unavailable."
+msgstr "Un fichier média local est indisponible."
 
 msgid "Advanced"
 msgstr "Avancé"
 
 msgid "After resizing"
 msgstr "Après redimensionnement"
+
+msgid "Apply your saved settings to existing images. Processing runs while this page is open."
+msgstr "Appliquez les réglages enregistrés aux images existantes. Le traitement s’exécute tant que cette page est ouverte."
 
 msgid "Automatic optimization"
 msgstr "Optimisation automatique"
@@ -18,6 +27,12 @@ msgstr "Disponible"
 
 msgid "Basic browser requirements met. Upload screen isolation has not been verified."
 msgstr "Prérequis de base remplis. L’isolation de l’écran de téléversement reste à vérifier."
+
+msgid "Batch complete."
+msgstr "Traitement par lot terminé."
+
+msgid "Batch processing"
+msgstr "Traitement par lot"
 
 msgid "Browser document isolation support"
 msgstr "Prise en charge de l’isolation par le navigateur"
@@ -100,6 +115,12 @@ msgstr "Hauteur"
 msgid "Ignore files smaller than this size (KB)"
 msgstr "Ignorer les fichiers de moins de cette taille (Ko)"
 
+msgid "Image optimized."
+msgstr "Image optimisée."
+
+msgid "Image skipped. It is already processed, ineligible or would gain no benefit."
+msgstr "Image ignorée. Elle est déjà traitée, non éligible ou l’optimisation serait sans gain."
+
 msgid "Intermediate image sizes"
 msgstr "Tailles d’images intermédiaires"
 
@@ -124,6 +145,12 @@ msgstr "Économie sur le fichier principal"
 msgid "Maximum dimensions"
 msgstr "Dimensions maximales"
 
+msgid "Media library"
+msgstr "Médiathèque"
+
+msgid "Media processing is already in progress. Try again shortly."
+msgstr "Un traitement est déjà en cours. Réessayez dans quelques instants."
+
 msgid "No limit"
 msgstr "Aucune limite"
 
@@ -132,6 +159,15 @@ msgstr "Aucun détecté"
 
 msgid "Not verified"
 msgstr "Non vérifié"
+
+msgid "Optimize existing images using the saved settings?"
+msgstr "Optimiser les images existantes avec les réglages enregistrés ?"
+
+msgid "Optimize image"
+msgstr "Optimiser l’image"
+
+msgid "Optimize the media library"
+msgstr "Optimiser la médiathèque"
 
 msgid "Original"
 msgstr "Original"
@@ -151,11 +187,23 @@ msgstr "Format de destination"
 msgid "PHP memory limit"
 msgstr "Limite de mémoire PHP"
 
+msgid "Pause batch"
+msgstr "Mettre le lot en pause"
+
+msgid "Paused. You can resume this batch."
+msgstr "Traitement en pause. Vous pouvez reprendre ce lot."
+
 msgid "Potential conflicts"
 msgstr "Conflits potentiels"
 
 msgid "Preserve animations"
 msgstr "Préserver les animations"
+
+msgid "Previous files stay on disk so published URLs keep working and you can restore the media library version."
+msgstr "Les fichiers précédents restent sur le disque pour préserver les URL publiées et permettre la restauration dans la médiathèque."
+
+msgid "Previous version restored."
+msgstr "Version précédente restaurée."
 
 msgid "Processing"
 msgstr "Traitement"
@@ -163,8 +211,14 @@ msgstr "Traitement"
 msgid "Processing has not been confirmed"
 msgstr "Traitement non confirmé"
 
+msgid "Processing…"
+msgstr "Traitement en cours…"
+
 msgid "Recommended %d"
 msgstr "Valeur recommandée %d"
+
+msgid "Reload the page to renew your session and resume."
+msgstr "Rechargez la page pour renouveler la session et reprendre le traitement."
 
 msgid "Remove plugin settings and diagnostic metadata on uninstall"
 msgstr "Supprimer les réglages et métadonnées de diagnostic à la désinstallation"
@@ -177,6 +231,21 @@ msgstr "Restaurer tous les réglages par défaut ?"
 
 msgid "Restore defaults"
 msgstr "Restaurer les réglages par défaut"
+
+msgid "Restore images processed by the media library tools?"
+msgstr "Restaurer les images traitées avec les outils de la médiathèque ?"
+
+msgid "Restore previous version"
+msgstr "Restaurer la version précédente"
+
+msgid "Restore processed images"
+msgstr "Restaurer les images traitées"
+
+msgid "Restore the previous files for this image?"
+msgstr "Restaurer les fichiers précédents de cette image ?"
+
+msgid "Resume batch"
+msgstr "Reprendre le lot"
 
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
@@ -217,11 +286,23 @@ msgstr "Supprimer les métadonnées inutiles des fichiers générés"
 msgid "The limit applies to the longest side. Smaller images keep their dimensions."
 msgstr "La limite s’applique au côté le plus long. Les petites images gardent leurs dimensions."
 
+msgid "The media changed after processing began. Its current state was preserved."
+msgstr "Le média a été modifié depuis le début du traitement. Son état actuel a été conservé."
+
+msgid "The request failed. Please try again."
+msgstr "La requête a échoué. Réessayez."
+
 msgid "The selected encoder was unavailable on the server."
 msgstr "L’encodeur sélectionné était indisponible sur le serveur."
 
 msgid "The server cannot encode %s. Server uploads use the fallback settings."
 msgstr "Le serveur ne peut pas encoder en %s. Les envois traités par le serveur utilisent les réglages de secours."
+
+msgid "The server could not encode an image file."
+msgstr "Le serveur n’a pas pu encoder un fichier image."
+
+msgid "This media item is no longer available for editing."
+msgstr "Ce média ne peut plus être modifié."
 
 msgid "Unavailable"
 msgstr "Indisponible"
@@ -265,9 +346,15 @@ msgstr "Éditeur JPEG WordPress"
 msgid "WordPress client-side processing"
 msgstr "Traitement dans le navigateur par WordPress"
 
+msgid "WordPress could not save the media changes. You can retry the operation."
+msgstr "WordPress n’a pas pu enregistrer les modifications du média. Vous pouvez relancer l’opération."
+
 msgid "Writable uploads directory"
 msgstr "Répertoire des téléversements accessible en écriture"
 
 msgid "Write errors to the PHP log"
 msgstr "Consigner les erreurs dans le journal PHP"
+
+msgid "{total} checked · {optimized} optimized · {restored} restored · {skipped} skipped · {errors} errors"
+msgstr "{total} vérifiées · {optimized} optimisées · {restored} restaurées · {skipped} ignorées · {errors} erreurs"
 
