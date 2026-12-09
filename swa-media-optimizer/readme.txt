@@ -3,15 +3,19 @@ Tags: media, images, webp, avif, optimization
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 
 Optimisation des nouveaux envois et des images déjà en médiathèque WordPress. Développé par Luc Lagasquie — Studio We Are
 
 == Installation ==
 
 1. Dans WordPress, ouvrez Extensions → Ajouter une extension → Téléverser une extension.
-2. Choisissez l’archive swa-media-optimizer-1.1.0.zip et activez l’extension.
+2. Choisissez l’archive swa-media-optimizer-1.2.0.zip et activez l’extension.
 3. Ouvrez Réglages → Media Optimizer, ou utilisez le lien Réglages dans la liste des extensions.
+
+== Mises à jour ==
+
+Si une version antérieure est déjà installée, téléversez le ZIP 1.2.0 et choisissez « Remplacer l’actuelle par la version téléversée ». Les versions suivantes apparaissent dans Extensions et Tableau de bord → Mises à jour. Pour autoriser leur installation en arrière-plan, cliquez sur « Activer les mises à jour automatiques » sur la ligne de Media Optimizer.
 
 == Utilisation ==
 
@@ -34,6 +38,9 @@ Les images identifiées par WordPress dans les contenus publiés peuvent servir 
 La désactivation arrête l’optimisation des prochains envois. La désinstallation conserve les médias. L’option de désinstallation permet de supprimer les réglages et les métadonnées propres à l’extension.
 
 == Changelog ==
+
+= 1.2.0 =
+* Détection et installation des versions stables publiées sur GitHub via les mises à jour natives de WordPress.
 
 = 1.1.0 =
 * Optimisation et restauration par lot de la médiathèque existante.

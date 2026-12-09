@@ -1,0 +1,59 @@
+name: Publish WordPress plugin
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the plugin ZIP
+        id: package
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The tag must use the format vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+
+          slug=swa-media-optimizer
+          plugin="$slug/$slug.php"
+          header_version=$(sed -n 's/^ \* Version: //p' "$plugin")
+          runtime_version=$(sed -n "s/^const VERSION = '\([^']*\)';$/\1/p" "$plugin")
+          stable_tag=$(sed -n 's/^Stable tag: //p' "$slug/readme.txt")
+          if [[ "$version" != "$header_version" || "$version" != "$runtime_version" || "$version" != "$stable_tag" ]]; then
+            echo "::error::The tag, plugin header, VERSION constant and stable tag must match."
+            exit 1
+          fi
+
+          requires_wp=$(sed -n 's/^ \* Requires at least: //p' "$plugin")
+          requires_php=$(sed -n 's/^ \* Requires PHP: //p' "$plugin")
+          requirement_pattern='^[0-9]+\.[0-9]+(\.[0-9]+)?$'
+          if [[ ! "$requires_wp" =~ $requirement_pattern || ! "$requires_php" =~ $requirement_pattern ]]; then
+            echo "::error::The WordPress and PHP requirements must be numeric versions."
+            exit 1
+          fi
+
+          archive="$slug-$version.zip"
+          git archive --format=zip --output="$archive" HEAD "$slug" && unzip -tq "$archive" || exit 1
+          {
+            echo "archive=$archive"
+            echo "label=WordPress $requires_wp | PHP $requires_php"
+          } >> "$GITHUB_OUTPUT"
+      - name: Publish the release with its ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+          LABEL: ${{ steps.package.outputs.label }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE#$LABEL" \
+            --verify-tag --title "Studio We Are Media Optimizer ${GITHUB_REF_NAME#v}" --generate-notes

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Mises à jour natives de WordPress à partir des versions stables de GitHub Releases.
+- Assemblage et publication du ZIP installable par GitHub Actions lors de l’envoi d’un tag de version.
+
 ## 1.1.0
 
 - Traitement en lot des images existantes, avec pause, reprise et bilan.

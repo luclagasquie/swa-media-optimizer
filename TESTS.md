@@ -65,3 +65,9 @@ Pour le test concurrent, servir le site jetable avec plusieurs workers. Fournir 
 | JavaScript | Pause, reprise après rechargement, optimisation et restauration individuelles avec un DOM simulé |
 
 Le navigateur complet n’a pas pu être démarré dans cet environnement. Dans la suite de régression, seul le scénario HEIC est bloqué sur les deux versions de WordPress. L’extension Imagick de ce PHP annonce `@PACKAGE_VERSION@` au lieu d’un numéro de version et l’éditeur WordPress la rejette.
+
+## Vérifications des mises à jour en 1.2.0
+
+- Sur WordPress 6.9 et 7.2, une réponse GitHub simulant la version 1.2.1 a produit une offre native avec le lien vers la release. Le mécanisme automatique de WordPress a installé le ZIP lorsque l’option était activée. L’extension est restée active, ses réglages ont été conservés et la mise à jour a disparu après installation.
+- Les versions identiques, antérieures, en brouillon ou en préversion, les archives absentes ou hors du dépôt, les prérequis incompatibles et les erreurs réseau ont été simulés. WordPress n’a proposé aucun téléchargement dans ces cas.
+- L’étape locale d’empaquetage du workflow a produit un ZIP installable et rejeté les tags incohérents. La publication sur GitHub Actions et le téléchargement distant d’une nouvelle release restent à vérifier.
