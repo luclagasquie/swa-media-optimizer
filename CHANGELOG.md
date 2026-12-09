@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Traitement en lot des images existantes, avec pause, reprise et bilan.
+- Optimisation et restauration depuis la fiche d’un média et depuis l’onglet Médiathèque.
+- Diffusion des fichiers optimisés dans les contenus WordPress compatibles et maintien des URL publiées.
+
 ## 1.0.0
 
 - Première version de Studio We Are – Media Optimizer.
