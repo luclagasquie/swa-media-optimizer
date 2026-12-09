@@ -19,6 +19,8 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
+use StudioWeAre\MediaOptimizer\ExistingMedia;
+use StudioWeAre\MediaOptimizer\MediaPolicy;
 use StudioWeAre\MediaOptimizer\OriginalCleanup;
 use StudioWeAre\MediaOptimizer\Processing;
 use StudioWeAre\MediaOptimizer\Settings;
@@ -130,6 +132,23 @@ scenario( 'Default options and plugin attribution', static function () {
 	$data = get_plugin_data( WP_PLUGIN_DIR . '/swa-media-optimizer/swa-media-optimizer.php', false, false );
 	verify( 'Luc Lagasquie — Studio We Are' === $data['Author'], 'Invalid author field' );
 	verify( str_contains( $data['Description'], 'Développé par Luc Lagasquie — Studio We Are' ), 'Missing credit' );
+} );
+
+scenario( 'REST CSS endpoint with a Closure callback', static function () {
+	$css = '.example { color: red; }';
+	rest_get_server();
+	register_rest_route(
+		'swa-test/v1',
+		'/css',
+		array(
+			'methods'             => 'GET',
+			'callback'            => static fn() => new WP_REST_Response( $css, 200, array( 'Content-Type' => 'text/css' ) ),
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	$response = rest_do_request( new WP_REST_Request( 'GET', '/swa-test/v1/css' ) );
+	verify( 200 === $response->get_status() && $css === $response->get_data(), 'Unrelated REST CSS response changed' );
 } );
 
 foreach ( array( array( 6000, 4000, 1920, 1280 ), array( 4000, 6000, 1280, 1920 ), array( 1200, 800, 1200, 800 ) ) as $dimensions ) {
@@ -377,6 +396,66 @@ scenario( 'Configured sizes and optimization switch', static function () use ( $
 	update_option( Settings::OPTION, array_replace( Settings::get(), array( 'enabled' => false ) ) );
 	$id = check_main( upload( "$prefix-disabled.jpg", fixture( 1200, 900, 'jpeg' ), 'image/jpeg' ), 1200, 900, 'image/jpeg' );
 	verify( ! get_post_meta( $id, Processing::RECORD, true ), 'Disabled plugin recorded the upload' );
+} );
+
+scenario( 'Existing library optimization, retries and rollback', static function () use ( $prefix ) {
+	$media = new ExistingMedia( new MediaPolicy() );
+	update_option( Settings::OPTION, array_replace( Settings::defaults(), array(
+		'enabled' => false,
+		'limit' => 1000,
+		'protect_weight' => false,
+	) ) );
+	$id = upload( "$prefix-library.jpg", fixture( 1600, 1200, 'jpeg' ), 'image/jpeg' )['id'];
+	$old_path = get_attached_file( $id, true );
+	$old_url = wp_get_attachment_url( $id );
+	$old_meta = wp_get_attachment_metadata( $id, true );
+	$old_checksum = hash_file( 'sha256', $old_path );
+
+	$offloaded = static fn() => 'https://cdn.example.test/library.jpg';
+	add_filter( 'wp_get_attachment_url', $offloaded );
+	try {
+		verify( array( 'status' => 'skipped' ) === $media->run( $id, false ), 'Offloaded image was processed' );
+	} finally {
+		remove_filter( 'wp_get_attachment_url', $offloaded );
+	}
+
+	$block = static fn() => $old_meta;
+	add_filter( 'wp_update_attachment_metadata', $block );
+	try {
+		$error = $media->run( $id, false );
+		verify( is_wp_error( $error ) && 'save' === $error->get_error_code(), 'Blocked metadata write was not reported' );
+		verify( $old_path === get_attached_file( $id, true ), 'Failed write did not roll back the file pointer' );
+	} finally {
+		remove_filter( 'wp_update_attachment_metadata', $block );
+	}
+	$result = $media->run( $id, false );
+	verify( array( 'status' => 'optimized' ) === $result, is_wp_error( $result ) ? $result->get_error_message() : 'Optimization did not resume' );
+	$new_url = wp_get_attachment_url( $id );
+	$new_path = get_attached_file( $id, true );
+	$new_meta = wp_get_attachment_metadata( $id, true );
+	$html = sprintf( '<img src="%s" class="wp-image-%d" width="1600" height="1200" alt="Example">', esc_url( $old_url ), $id );
+	$rendered = wp_filter_content_tags( $html, 'the_content' );
+	verify( str_contains( $rendered, $new_url ) && str_contains( $rendered, 'srcset=' ), 'Published WordPress image did not use the optimized variants' );
+	verify( str_contains( $rendered, 'width="1000"' ) && str_contains( $rendered, 'height="750"' ), 'Published image dimensions were not updated' );
+	verify( $new_url !== $old_url && 'image/webp' === get_post_mime_type( $id ) && 1000 === $new_meta['width'] && 750 === $new_meta['height'], 'Incorrect active image after conversion' );
+	verify( $old_checksum === hash_file( 'sha256', $old_path ), 'Published source file changed' );
+	verify( $old_meta['sizes']['thumbnail']['width'] === $new_meta['sizes']['thumbnail']['width'] && 'image/webp' === $new_meta['sizes']['thumbnail']['mime-type'], 'Thumbnail crop or format changed incorrectly' );
+	verify( is_file( dirname( $old_path ) . '/' . $old_meta['sizes']['thumbnail']['file'] ), 'Published thumbnail disappeared' );
+	verify( str_contains( (string) wp_get_attachment_image_srcset( $id, 'medium' ), '.webp' ), 'WordPress did not generate WebP srcset' );
+	verify( array( 'status' => 'skipped' ) === $media->run( $id, false ), 'Retry encoded the image again' );
+
+	$edited = $new_meta;
+	$edited['image_meta']['caption'] = 'Independent edit';
+	wp_update_attachment_metadata( $id, $edited );
+	$error = $media->run( $id, true );
+	verify( is_wp_error( $error ) && 'changed' === $error->get_error_code(), 'Restoration overwrote an independent edit' );
+	wp_update_attachment_metadata( $id, $new_meta );
+
+	verify( array( 'status' => 'restored' ) === $media->run( $id, true ), 'Unable to restore the previous image' );
+	verify( str_contains( wp_filter_content_tags( $html, 'the_content' ), $old_url ), 'Published content did not return to the previous URL' );
+	verify( $old_url === wp_get_attachment_url( $id ) && $old_meta === wp_get_attachment_metadata( $id, true ), 'Previous URL or metadata did not return' );
+	verify( 'image/jpeg' === get_post_mime_type( $id ) && is_file( $new_path ), 'Restoration changed MIME incorrectly or broke optimized URLs' );
+	verify( array( 'status' => 'skipped' ) === $media->run( $id, true ), 'Restore retry was not idempotent' );
 } );
 
 if ( function_exists( 'wp_is_client_side_media_processing_enabled' ) ) {
