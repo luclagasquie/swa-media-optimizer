@@ -1,7 +1,10 @@
 msgid ""
-msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.3.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid "%d px"
+msgstr ""
+
+msgid "A document exceeded the reference or stylesheet limit. Coverage is partial."
 msgstr ""
 
 msgid "A file needed for restoration is missing."
@@ -16,10 +19,40 @@ msgstr ""
 msgid "After resizing"
 msgstr ""
 
+msgid "Apply delivery repairs, then refresh page and CDN caches."
+msgstr ""
+
+msgid "Apply repairs"
+msgstr ""
+
+msgid "Apply verified reference and metadata repairs?"
+msgstr ""
+
 msgid "Apply your saved settings to existing images. Processing runs while this page is open."
 msgstr ""
 
+msgid "Attachment file and metadata disagree or are unavailable."
+msgstr ""
+
+msgid "Audit complete. Reload to update the dashboard."
+msgstr ""
+
+msgid "Audit scope"
+msgstr ""
+
+msgid "Audit stopped. Results below are partial."
+msgstr ""
+
+msgid "Auditing…"
+msgstr ""
+
+msgid "Automatic delivery"
+msgstr ""
+
 msgid "Automatic optimization"
+msgstr ""
+
+msgid "Automatically invalidate supported caches"
 msgstr ""
 
 msgid "Available"
@@ -40,10 +73,28 @@ msgstr ""
 msgid "Browser runtime"
 msgstr ""
 
+msgid "Bytes received / resource size"
+msgstr ""
+
+msgid "Cannot undo delivery for a missing original: %s"
+msgstr ""
+
+msgid "Changes and errors"
+msgstr ""
+
+msgid "Check the file signature, HTTP MIME type and cache."
+msgstr ""
+
+msgid "Check the media library and optimize the attachment if available."
+msgstr ""
+
 msgid "Choose the format to use for converted images."
 msgstr ""
 
 msgid "Clipboard unavailable. Select and copy the report."
+msgstr ""
+
+msgid "Competing optimized variants for %s."
 msgstr ""
 
 msgid "Compression quality"
@@ -67,10 +118,31 @@ msgstr ""
 msgid "Custom size in pixels"
 msgstr ""
 
+msgid "Dashboard"
+msgstr ""
+
+msgid "Delivery"
+msgstr ""
+
+msgid "Delivery audit"
+msgstr ""
+
+msgid "Delivery logging"
+msgstr ""
+
+msgid "Destination outside the audit scope."
+msgstr ""
+
+msgid "Detected only"
+msgstr ""
+
 msgid "Diagnostics"
 msgstr ""
 
 msgid "Diagnostics copied."
+msgstr ""
+
+msgid "Dimensions"
 msgstr ""
 
 msgid "Disabled"
@@ -79,7 +151,13 @@ msgstr ""
 msgid "Disabling a size affects future uploads. Your theme, WooCommerce or page builder may rely on it."
 msgstr ""
 
+msgid "Documented disk savings (net)"
+msgstr ""
+
 msgid "Double optimization is possible with these active plugins."
+msgstr ""
+
+msgid "Download CSV"
 msgstr ""
 
 msgid "Développé par Luc Lagasquie — Studio We Are"
@@ -91,7 +169,13 @@ msgstr ""
 msgid "Enter a whole number between %1$d and %2$d. The previous value was kept."
 msgstr ""
 
+msgid "Enter public URLs on this site."
+msgstr ""
+
 msgid "Environment"
+msgstr ""
+
+msgid "Errors"
 msgstr ""
 
 msgid "Example image"
@@ -103,16 +187,40 @@ msgstr ""
 msgid "Exclusions"
 msgstr ""
 
+msgid "Exclusions and diagnostics"
+msgstr ""
+
+msgid "External image"
+msgstr ""
+
+msgid "File not found"
+msgstr ""
+
+msgid "Files or directories relative to uploads"
+msgstr ""
+
 msgid "General"
 msgstr ""
 
 msgid "Generation"
 msgstr ""
 
+msgid "HTTP probe"
+msgstr ""
+
 msgid "Height"
 msgstr ""
 
+msgid "Historical files are preserved by default. Some servers handle requests for missing images before WordPress can redirect them."
+msgstr ""
+
+msgid "Home page"
+msgstr ""
+
 msgid "Ignore files smaller than this size (KB)"
+msgstr ""
+
+msgid "Image delivery dashboard"
 msgstr ""
 
 msgid "Image optimized."
@@ -121,7 +229,25 @@ msgstr ""
 msgid "Image skipped. It is already processed, ineligible or would gain no benefit."
 msgstr ""
 
+msgid "Images in WebP or AVIF"
+msgstr ""
+
+msgid "Images in other eligible formats"
+msgstr ""
+
+msgid "Inconsistent format"
+msgstr ""
+
+msgid "Index references after optimization"
+msgstr ""
+
+msgid "Intentionally excluded"
+msgstr ""
+
 msgid "Intermediate image sizes"
+msgstr ""
+
+msgid "Keep historical URLs working"
 msgstr ""
 
 msgid "Keep original files"
@@ -131,6 +257,12 @@ msgid "Keep the source format"
 msgstr ""
 
 msgid "Keep the source if conversion increases file size"
+msgstr ""
+
+msgid "Last completed audit"
+msgstr ""
+
+msgid "Main file missing or managed outside local uploads."
 msgstr ""
 
 msgid "Main file optimized"
@@ -148,16 +280,40 @@ msgstr ""
 msgid "Media library"
 msgstr ""
 
+msgid "Media library in WebP or AVIF"
+msgstr ""
+
 msgid "Media processing is already in progress. Try again shortly."
 msgstr ""
 
+msgid "Missing files in the audit"
+msgstr ""
+
+msgid "Missing or invalid intermediate size: %s"
+msgstr ""
+
 msgid "No limit"
+msgstr ""
+
+msgid "No verified optimized variant for %s."
 msgstr ""
 
 msgid "None detected"
 msgstr ""
 
 msgid "Not verified"
+msgstr ""
+
+msgid "Obsolete references detected"
+msgstr ""
+
+msgid "One or more URLs"
+msgstr ""
+
+msgid "One path per line. End a directory path with a slash to exclude its contents."
+msgstr ""
+
+msgid "Optimization history does not match the current attachment."
 msgstr ""
 
 msgid "Optimize existing images using the saved settings?"
@@ -167,6 +323,18 @@ msgid "Optimize image"
 msgstr ""
 
 msgid "Optimize the media library"
+msgstr ""
+
+msgid "Optimized and served"
+msgstr ""
+
+msgid "Optimized but not served"
+msgstr ""
+
+msgid "Optimized delivery in the last audit"
+msgstr ""
+
+msgid "Optimized images not served"
 msgstr ""
 
 msgid "Original"
@@ -187,6 +355,15 @@ msgstr ""
 msgid "PHP memory limit"
 msgstr ""
 
+msgid "Page and image URL"
+msgstr ""
+
+msgid "Page builder compatibility"
+msgstr ""
+
+msgid "Page paths relative to the domain"
+msgstr ""
+
 msgid "Pause batch"
 msgstr ""
 
@@ -196,7 +373,13 @@ msgstr ""
 msgid "Potential conflicts"
 msgstr ""
 
+msgid "Potential transfer savings across audited pages"
+msgstr ""
+
 msgid "Preserve animations"
+msgstr ""
+
+msgid "Preview or rebuild mappings and verify intermediate sizes without re-encoding files. The audit shows where previous URLs are still referenced."
 msgstr ""
 
 msgid "Previous files stay on disk so published URLs keep working and you can restore the media library version."
@@ -214,13 +397,31 @@ msgstr ""
 msgid "Processing…"
 msgstr ""
 
+msgid "Public URLs, one per line. Leave empty to use the default sitemap."
+msgstr ""
+
+msgid "Purge any server or CDN cache outside WordPress from its own dashboard after a delivery change."
+msgstr ""
+
 msgid "Recommended %d"
+msgstr ""
+
+msgid "Redirect limit reached."
+msgstr ""
+
+msgid "Referenced / served"
+msgstr ""
+
+msgid "References repaired manually"
 msgstr ""
 
 msgid "Reload the page to renew your session and resume."
 msgstr ""
 
 msgid "Remove plugin settings and diagnostic metadata on uninstall"
+msgstr ""
+
+msgid "Repair references and delivery"
 msgstr ""
 
 msgid "Replaced original deleted"
@@ -241,13 +442,25 @@ msgstr ""
 msgid "Restore processed images"
 msgstr ""
 
+msgid "Restore the missing file or select an available image."
+msgstr ""
+
 msgid "Restore the previous files for this image?"
 msgstr ""
 
 msgid "Resume batch"
 msgstr ""
 
+msgid "Run audit"
+msgstr ""
+
 msgid "Save changes"
+msgstr ""
+
+msgid "Scope: %1$s · %2$d pages · %3$d verified references · %4$d incomplete documents."
+msgstr ""
+
+msgid "Serve verified optimized variants"
 msgstr ""
 
 msgid "Server AVIF encoding"
@@ -265,6 +478,18 @@ msgstr ""
 msgid "Settings sections"
 msgstr ""
 
+msgid "Show HTTP diagnostics in the audit"
+msgstr ""
+
+msgid "Simulate repairs"
+msgstr ""
+
+msgid "Site sample"
+msgstr ""
+
+msgid "Sitemap"
+msgstr ""
+
 msgid "Size"
 msgstr ""
 
@@ -280,7 +505,34 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+msgid "Status and correction"
+msgstr ""
+
+msgid "Stop audit"
+msgstr ""
+
 msgid "Strip unnecessary metadata from generated files"
+msgstr ""
+
+msgid "The audit reads public HTML and local stylesheets, then probes detected image URLs with an Accept header for WebP and AVIF. JavaScript and browser image selection are outside this measurement."
+msgstr ""
+
+msgid "The audit request failed."
+msgstr ""
+
+msgid "The delivery index could not be read."
+msgstr ""
+
+msgid "The delivery index could not be saved."
+msgstr ""
+
+msgid "The delivery index is unavailable."
+msgstr ""
+
+msgid "The document was unavailable or exceeded the audit limit."
+msgstr ""
+
+msgid "The library counts attachments by their recorded format. The delivery rate uses confirmed image responses from the last HTTP audit."
 msgstr ""
 
 msgid "The limit applies to the longest side. Smaller images keep their dimensions."
@@ -301,6 +553,9 @@ msgstr ""
 msgid "The server could not encode an image file."
 msgstr ""
 
+msgid "The sitemap XML could not be read safely."
+msgstr ""
+
 msgid "This media item is no longer available for editing."
 msgstr ""
 
@@ -310,13 +565,28 @@ msgstr ""
 msgid "Unavailable on this device"
 msgstr ""
 
+msgid "Undetermined"
+msgstr ""
+
+msgid "Undo delivery corrections"
+msgstr ""
+
+msgid "Undo delivery mappings where the original files remain available?"
+msgstr ""
+
 msgid "Uninstall"
 msgstr ""
 
 msgid "Uninstalling the plugin never deletes media files."
 msgstr ""
 
+msgid "Unoptimized image"
+msgstr ""
+
 msgid "Unsaved changes"
+msgstr ""
+
+msgid "Upload finalization is incomplete."
 msgstr ""
 
 msgid "Upload limit"
@@ -326,6 +596,9 @@ msgid "Use WebP when AVIF is unavailable"
 msgstr ""
 
 msgid "Use browser processing when available"
+msgstr ""
+
+msgid "Verify the request in a browser."
 msgstr ""
 
 msgid "WebP and AVIF conversion can be enabled individually under General."
@@ -355,6 +628,12 @@ msgstr ""
 msgid "Write errors to the PHP log"
 msgstr ""
 
+msgid "{pages} pages checked · {images} image references · {errors} documents unavailable or limited"
+msgstr ""
+
 msgid "{total} checked · {optimized} optimized · {restored} restored · {skipped} skipped · {errors} errors"
+msgstr ""
+
+msgid "{total} checked · {references} mapping changes · {metadata} metadata changes · {errors} errors"
 msgstr ""
 

@@ -9,7 +9,15 @@ final class ExistingMedia {
 
 	public function __construct( private MediaPolicy $policy ) {}
 
-	public function run( int $id, bool $restore ): array|\WP_Error {
+	public function run( int $id, bool $restore, bool $batch = false ): array|\WP_Error {
+		$result = $this->process( $id, $restore );
+		if ( ! is_wp_error( $result ) && 'skipped' !== $result['status'] ) {
+			do_action( 'swa_media_optimizer_revision_finished', $id, $result['status'], $batch );
+		}
+		return $result;
+	}
+
+	private function process( int $id, bool $restore ): array|\WP_Error {
 		$base = wp_get_upload_dir()['basedir'];
 		// The lock stays on the same inode when the attachment switches files.
 		$lock = ! wp_is_stream( $base ) && is_dir( $base ) ? @fopen( $base, 'r' ) : false;
@@ -37,62 +45,6 @@ final class ExistingMedia {
 		} finally {
 			fclose( $lock );
 		}
-	}
-
-	/** Serve optimized files in WordPress content while preserving the saved markup and URLs. */
-	public function content_image( string $html, string $context, int $id ): string {
-		if ( ! $id ) {
-			return $html;
-		}
-		$record = get_post_meta( $id, self::RECORD, true );
-		if ( empty( $record['complete'] ) || ! empty( $record['restoring'] ) || $this->state( $id ) !== $record['after'] ) {
-			return $html;
-		}
-
-		$tag = new \WP_HTML_Tag_Processor( $html );
-		if ( ! $tag->next_tag( 'IMG' ) || $tag->get_attribute( 'srcset' ) ) {
-			return $html;
-		}
-		$src = $tag->get_attribute( 'src' );
-		if ( ! is_string( $src ) ) {
-			return $html;
-		}
-		$before = $record['before']['metadata'];
-		$after = $record['after']['metadata'];
-		$base = trailingslashit( wp_get_upload_dir()['baseurl'] );
-		$src = $this->url_key( $src );
-
-		// Compare the complete local URL and preserve the selected crop.
-		$old_sizes = $before['sizes'] ?? array();
-		$new_sizes = $after['sizes'] ?? array();
-		foreach ( array_keys( $old_sizes ) as $size ) {
-			$old_sizes[ $size ]['file'] = LocalImages::sibling( $before['file'], $old_sizes[ $size ]['file'] ?? null );
-			$new_sizes[ $size ]['file'] = LocalImages::sibling( $after['file'], $new_sizes[ $size ]['file'] ?? null );
-		}
-		$old_sizes['full'] = $before;
-		$new_sizes['full'] = $after;
-		foreach ( $old_sizes as $size => $old ) {
-			$new = $new_sizes[ $size ];
-			if ( ! $old['file'] || ! $new['file'] || $old['file'] === $new['file'] || $src !== $this->url_key( $base . $old['file'] ) || ! LocalImages::path( $new['file'] ) ) {
-				continue;
-			}
-			$url = set_url_scheme( $base . implode( '/', array_map( 'rawurlencode', explode( '/', $new['file'] ) ) ) );
-			$tag->set_attribute( 'src', $url );
-			$dimensions = array( (int) $new['width'], (int) $new['height'] );
-			if ( (int) $tag->get_attribute( 'width' ) === (int) $old['width'] && (int) $tag->get_attribute( 'height' ) === (int) $old['height'] ) {
-				$tag->set_attribute( 'width', $dimensions[0] );
-				$tag->set_attribute( 'height', $dimensions[1] );
-			}
-			$srcset = wp_calculate_image_srcset( $dimensions, $url, $after, $id );
-			if ( $srcset ) {
-				$tag->set_attribute( 'srcset', $srcset );
-				if ( ! $tag->get_attribute( 'sizes' ) ) {
-					$tag->set_attribute( 'sizes', wp_calculate_image_sizes( $dimensions, $url, $after, $id ) );
-				}
-			}
-			return $tag->get_updated_html();
-		}
-		return $html;
 	}
 
 	private function url_key( string $url ): string {

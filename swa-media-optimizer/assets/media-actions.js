@@ -96,7 +96,7 @@
 		pause.disabled = stopRequested;
 		resume.hidden = running || !job || job.finished;
 		status.textContent = message;
-		stats.textContent = job ? config.stats.replace(/\{(\w+)\}/g, (label, key) => job.counts[key] ?? label) : '';
+		stats.textContent = job ? (job.repair ? config.repairStats : config.stats).replace(/\{(\w+)\}/g, (label, key) => job.counts[key] ?? label) : '';
 		errors.replaceChildren();
 		for (const { id, message } of job?.errors || []) {
 			const entry = document.createElement('li');
@@ -129,7 +129,22 @@
 					}
 					try {
 						const result = await request('swa_media_process', { mode, id, batch: '1' });
-						job.counts[result.status]++;
+						job.counts[result.status] = (job.counts[result.status] || 0) + 1;
+						if (job.repair) {
+							job.counts.references += result.changes || 0;
+							job.counts.metadata += Number(result.metadata || false);
+							const details = [...(result.issues || [])];
+							if (mode === 'simulate') {
+								if (result.changes) {
+									details.push(...Object.entries(result.map).map(([source, target]) => source + ' → ' + target));
+								}
+								details.push(...Object.entries(result.sizes || {}).map(([size, value]) => size + ' · ' + value));
+							}
+							for (const message of details) {
+								job.errors.push({ id, message });
+							}
+							job.errors = job.errors.slice(-100);
+						}
 					} catch (error) {
 						if (!error.code || error.code === 'session' || error.code === 'busy' || error.code === 'save') {
 							throw error;
@@ -155,12 +170,18 @@
 	for (const button of startButtons) {
 		button.addEventListener('click', () => {
 			const mode = button.dataset.swaStart;
-			if (!window.confirm(mode === 'restore' ? config.confirmBatchRestore : config.confirmBatchOptimize)) {
+			const prompt = {
+				restore: config.confirmBatchRestore,
+				optimize: config.confirmBatchOptimize,
+				repair: config.confirmBatchRepair,
+				undo: config.confirmBatchUndo,
+			}[mode];
+			if (prompt && !window.confirm(prompt)) {
 				return;
 			}
 			job = {
-				mode, after: 0, until: 0, finished: false, errors: [],
-				counts: { total: 0, optimized: 0, restored: 0, skipped: 0, errors: 0 },
+				mode, repair: !['restore', 'optimize'].includes(mode), after: 0, until: 0, finished: false, errors: [],
+				counts: { total: 0, optimized: 0, restored: 0, skipped: 0, errors: 0, references: 0, metadata: 0 },
 			};
 			saveProgress();
 			run();

@@ -1,8 +1,11 @@
 msgid ""
-msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=n > 1;\n"
+msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.3.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=n > 1;\n"
 
 msgid "%d px"
 msgstr "%d px"
+
+msgid "A document exceeded the reference or stylesheet limit. Coverage is partial."
+msgstr "Un document dépasse la limite de références ou de feuilles de style. La couverture est partielle."
 
 msgid "A file needed for restoration is missing."
 msgstr "Un fichier nécessaire à la restauration est manquant."
@@ -16,11 +19,41 @@ msgstr "Avancé"
 msgid "After resizing"
 msgstr "Après redimensionnement"
 
+msgid "Apply delivery repairs, then refresh page and CDN caches."
+msgstr "Réparez les références, puis videz les caches de pages et du CDN."
+
+msgid "Apply repairs"
+msgstr "Appliquer les réparations"
+
+msgid "Apply verified reference and metadata repairs?"
+msgstr "Appliquer les réparations vérifiées des références et des métadonnées ?"
+
 msgid "Apply your saved settings to existing images. Processing runs while this page is open."
 msgstr "Appliquez les réglages enregistrés aux images existantes. Le traitement s’exécute tant que cette page est ouverte."
 
+msgid "Attachment file and metadata disagree or are unavailable."
+msgstr "Le fichier et les métadonnées de la pièce jointe divergent ou sont indisponibles."
+
+msgid "Audit complete. Reload to update the dashboard."
+msgstr "Audit terminé. Rechargez la page pour actualiser le tableau de bord."
+
+msgid "Audit scope"
+msgstr "Périmètre de l’audit"
+
+msgid "Audit stopped. Results below are partial."
+msgstr "Audit interrompu. Les résultats ci-dessous sont partiels."
+
+msgid "Auditing…"
+msgstr "Audit en cours…"
+
+msgid "Automatic delivery"
+msgstr "Diffusion automatique"
+
 msgid "Automatic optimization"
 msgstr "Optimisation automatique"
+
+msgid "Automatically invalidate supported caches"
+msgstr "Invalider automatiquement les caches pris en charge"
 
 msgid "Available"
 msgstr "Disponible"
@@ -40,11 +73,29 @@ msgstr "Prise en charge de l’isolation par le navigateur"
 msgid "Browser runtime"
 msgstr "Capacités du navigateur"
 
+msgid "Bytes received / resource size"
+msgstr "Octets reçus / taille du fichier"
+
+msgid "Cannot undo delivery for a missing original: %s"
+msgstr "Annulation impossible pour un original manquant (%s)."
+
+msgid "Changes and errors"
+msgstr "Modifications et erreurs"
+
+msgid "Check the file signature, HTTP MIME type and cache."
+msgstr "Vérifiez la signature du fichier, le type MIME HTTP et le cache."
+
+msgid "Check the media library and optimize the attachment if available."
+msgstr "Vérifiez la médiathèque et optimisez l’image si elle y figure."
+
 msgid "Choose the format to use for converted images."
 msgstr "Choisissez le format des images après conversion."
 
 msgid "Clipboard unavailable. Select and copy the report."
 msgstr "Presse-papiers indisponible. Sélectionnez et copiez le rapport."
+
+msgid "Competing optimized variants for %s."
+msgstr "Plusieurs variantes optimisées possibles pour %s."
 
 msgid "Compression quality"
 msgstr "Qualité de compression"
@@ -67,11 +118,32 @@ msgstr "Personnalisée"
 msgid "Custom size in pixels"
 msgstr "Dimension personnalisée en pixels"
 
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Delivery"
+msgstr "Diffusion"
+
+msgid "Delivery audit"
+msgstr "Audit de diffusion"
+
+msgid "Delivery logging"
+msgstr "Journalisation de la diffusion"
+
+msgid "Destination outside the audit scope."
+msgstr "Destination hors du périmètre de l’audit."
+
+msgid "Detected only"
+msgstr "Détectée uniquement"
+
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
 msgid "Diagnostics copied."
 msgstr "Diagnostics copiés."
+
+msgid "Dimensions"
+msgstr "Dimensions"
 
 msgid "Disabled"
 msgstr "Désactivée"
@@ -79,8 +151,14 @@ msgstr "Désactivée"
 msgid "Disabling a size affects future uploads. Your theme, WooCommerce or page builder may rely on it."
 msgstr "Désactiver une taille s’applique aux prochains téléversements. Votre thème, WooCommerce ou votre constructeur de pages peut utiliser cette taille."
 
+msgid "Documented disk savings (net)"
+msgstr "Économie nette documentée sur le disque"
+
 msgid "Double optimization is possible with these active plugins."
 msgstr "Ces extensions actives peuvent optimiser les mêmes images."
+
+msgid "Download CSV"
+msgstr "Télécharger le CSV"
 
 msgid "Développé par Luc Lagasquie — Studio We Are"
 msgstr "Développé par Luc Lagasquie — Studio We Are"
@@ -91,8 +169,14 @@ msgstr "Activée"
 msgid "Enter a whole number between %1$d and %2$d. The previous value was kept."
 msgstr "Saisissez un nombre entier entre %1$d et %2$d. La valeur précédente a été conservée."
 
+msgid "Enter public URLs on this site."
+msgstr "Saisissez des URL publiques de ce site."
+
 msgid "Environment"
 msgstr "Environnement"
+
+msgid "Errors"
+msgstr "Erreurs"
 
 msgid "Example image"
 msgstr "Image exemple"
@@ -103,17 +187,41 @@ msgstr "Types MIME exclus, séparés par des espaces ou des virgules"
 msgid "Exclusions"
 msgstr "Exclusions"
 
+msgid "Exclusions and diagnostics"
+msgstr "Exclusions et diagnostics"
+
+msgid "External image"
+msgstr "Image externe"
+
+msgid "File not found"
+msgstr "Fichier introuvable"
+
+msgid "Files or directories relative to uploads"
+msgstr "Fichiers ou répertoires relatifs au dossier uploads"
+
 msgid "General"
 msgstr "Général"
 
 msgid "Generation"
 msgstr "Génération"
 
+msgid "HTTP probe"
+msgstr "Réponse HTTP vérifiée"
+
 msgid "Height"
 msgstr "Hauteur"
 
+msgid "Historical files are preserved by default. Some servers handle requests for missing images before WordPress can redirect them."
+msgstr "Les fichiers historiques sont conservés par défaut. Certains serveurs répondent aux requêtes d’images manquantes avant que WordPress puisse les rediriger."
+
+msgid "Home page"
+msgstr "Page d’accueil"
+
 msgid "Ignore files smaller than this size (KB)"
 msgstr "Ignorer les fichiers de moins de cette taille (Ko)"
+
+msgid "Image delivery dashboard"
+msgstr "Tableau de bord de la diffusion"
 
 msgid "Image optimized."
 msgstr "Image optimisée."
@@ -121,8 +229,26 @@ msgstr "Image optimisée."
 msgid "Image skipped. It is already processed, ineligible or would gain no benefit."
 msgstr "Image ignorée. Elle est déjà traitée, non éligible ou l’optimisation serait sans gain."
 
+msgid "Images in WebP or AVIF"
+msgstr "Images en WebP ou AVIF"
+
+msgid "Images in other eligible formats"
+msgstr "Images dans les autres formats pris en charge"
+
+msgid "Inconsistent format"
+msgstr "Format réel incohérent"
+
+msgid "Index references after optimization"
+msgstr "Réparer les références après optimisation"
+
+msgid "Intentionally excluded"
+msgstr "Image volontairement exclue"
+
 msgid "Intermediate image sizes"
 msgstr "Tailles d’images intermédiaires"
+
+msgid "Keep historical URLs working"
+msgstr "Conserver les anciennes URL fonctionnelles"
 
 msgid "Keep original files"
 msgstr "Conserver les fichiers originaux"
@@ -132,6 +258,12 @@ msgstr "Conserver le format source"
 
 msgid "Keep the source if conversion increases file size"
 msgstr "Conserver le fichier source si la conversion augmente son poids"
+
+msgid "Last completed audit"
+msgstr "Dernier audit terminé"
+
+msgid "Main file missing or managed outside local uploads."
+msgstr "Fichier principal manquant ou géré hors de la médiathèque locale."
 
 msgid "Main file optimized"
 msgstr "Fichier principal optimisé"
@@ -148,17 +280,41 @@ msgstr "Dimensions maximales"
 msgid "Media library"
 msgstr "Médiathèque"
 
+msgid "Media library in WebP or AVIF"
+msgstr "Médiathèque en WebP ou AVIF"
+
 msgid "Media processing is already in progress. Try again shortly."
 msgstr "Un traitement est déjà en cours. Réessayez dans quelques instants."
 
+msgid "Missing files in the audit"
+msgstr "Fichiers introuvables dans l’audit"
+
+msgid "Missing or invalid intermediate size: %s"
+msgstr "Taille intermédiaire manquante ou invalide (%s)."
+
 msgid "No limit"
 msgstr "Aucune limite"
+
+msgid "No verified optimized variant for %s."
+msgstr "Aucune variante optimisée vérifiée pour %s."
 
 msgid "None detected"
 msgstr "Aucun détecté"
 
 msgid "Not verified"
 msgstr "Non vérifié"
+
+msgid "Obsolete references detected"
+msgstr "Références obsolètes détectées"
+
+msgid "One or more URLs"
+msgstr "Une ou plusieurs URL"
+
+msgid "One path per line. End a directory path with a slash to exclude its contents."
+msgstr "Saisissez un chemin par ligne. Ajoutez une barre oblique à la fin d’un répertoire pour exclure son contenu."
+
+msgid "Optimization history does not match the current attachment."
+msgstr "L’historique d’optimisation ne correspond pas à la pièce jointe actuelle."
 
 msgid "Optimize existing images using the saved settings?"
 msgstr "Optimiser les images existantes avec les réglages enregistrés ?"
@@ -168,6 +324,18 @@ msgstr "Optimiser l’image"
 
 msgid "Optimize the media library"
 msgstr "Optimiser la médiathèque"
+
+msgid "Optimized and served"
+msgstr "Image optimisée et correctement diffusée"
+
+msgid "Optimized but not served"
+msgstr "Image optimisée mais non diffusée"
+
+msgid "Optimized delivery in the last audit"
+msgstr "Diffusion optimisée au dernier audit"
+
+msgid "Optimized images not served"
+msgstr "Images optimisées non diffusées"
 
 msgid "Original"
 msgstr "Original"
@@ -187,6 +355,15 @@ msgstr "Format de destination"
 msgid "PHP memory limit"
 msgstr "Limite de mémoire PHP"
 
+msgid "Page and image URL"
+msgstr "URL de la page et de l’image"
+
+msgid "Page builder compatibility"
+msgstr "Compatibilité avec les constructeurs de pages"
+
+msgid "Page paths relative to the domain"
+msgstr "Chemins des pages relatifs au domaine"
+
 msgid "Pause batch"
 msgstr "Mettre le lot en pause"
 
@@ -196,8 +373,14 @@ msgstr "Traitement en pause. Vous pouvez reprendre ce lot."
 msgid "Potential conflicts"
 msgstr "Conflits potentiels"
 
+msgid "Potential transfer savings across audited pages"
+msgstr "Économie de bande passante estimée sur les pages auditées"
+
 msgid "Preserve animations"
 msgstr "Préserver les animations"
+
+msgid "Preview or rebuild mappings and verify intermediate sizes without re-encoding files. The audit shows where previous URLs are still referenced."
+msgstr "Simulez ou reconstruisez les correspondances et vérifiez les tailles intermédiaires sans réencoder les images. L’audit indique où les anciennes URL sont encore référencées."
 
 msgid "Previous files stay on disk so published URLs keep working and you can restore the media library version."
 msgstr "Les fichiers précédents restent sur le disque pour préserver les URL publiées et permettre la restauration dans la médiathèque."
@@ -214,14 +397,32 @@ msgstr "Traitement non confirmé"
 msgid "Processing…"
 msgstr "Traitement en cours…"
 
+msgid "Public URLs, one per line. Leave empty to use the default sitemap."
+msgstr "URL publiques, une par ligne. Laissez vide pour utiliser le sitemap par défaut."
+
+msgid "Purge any server or CDN cache outside WordPress from its own dashboard after a delivery change."
+msgstr "Après une modification de la diffusion, videz le cache du serveur ou du CDN depuis son tableau de bord si WordPress ne le contrôle pas."
+
 msgid "Recommended %d"
 msgstr "Valeur recommandée %d"
+
+msgid "Redirect limit reached."
+msgstr "Limite de redirections atteinte."
+
+msgid "Referenced / served"
+msgstr "Format référencé / servi"
+
+msgid "References repaired manually"
+msgstr "Références réparées manuellement"
 
 msgid "Reload the page to renew your session and resume."
 msgstr "Rechargez la page pour renouveler la session et reprendre le traitement."
 
 msgid "Remove plugin settings and diagnostic metadata on uninstall"
 msgstr "Supprimer les réglages et métadonnées de diagnostic à la désinstallation"
+
+msgid "Repair references and delivery"
+msgstr "Réparer les références et la diffusion"
 
 msgid "Replaced original deleted"
 msgstr "Original remplacé et supprimé"
@@ -241,14 +442,26 @@ msgstr "Restaurer la version précédente"
 msgid "Restore processed images"
 msgstr "Restaurer les images traitées"
 
+msgid "Restore the missing file or select an available image."
+msgstr "Restaurez le fichier manquant ou choisissez une image disponible."
+
 msgid "Restore the previous files for this image?"
 msgstr "Restaurer les fichiers précédents de cette image ?"
 
 msgid "Resume batch"
 msgstr "Reprendre le lot"
 
+msgid "Run audit"
+msgstr "Lancer l’audit"
+
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
+
+msgid "Scope: %1$s · %2$d pages · %3$d verified references · %4$d incomplete documents."
+msgstr "%1$s · %2$d pages · %3$d références vérifiées · %4$d documents incomplets."
+
+msgid "Serve verified optimized variants"
+msgstr "Servir les variantes optimisées vérifiées"
 
 msgid "Server AVIF encoding"
 msgstr "Encodage AVIF sur le serveur"
@@ -265,6 +478,18 @@ msgstr "Réglages"
 msgid "Settings sections"
 msgstr "Sections des réglages"
 
+msgid "Show HTTP diagnostics in the audit"
+msgstr "Afficher les diagnostics HTTP dans l’audit"
+
+msgid "Simulate repairs"
+msgstr "Simuler les réparations"
+
+msgid "Site sample"
+msgstr "Échantillon du site"
+
+msgid "Sitemap"
+msgstr "Plan du site XML"
+
 msgid "Size"
 msgstr "Taille"
 
@@ -280,8 +505,35 @@ msgstr "Formats sources à convertir"
 msgid "Status"
 msgstr "État"
 
+msgid "Status and correction"
+msgstr "Statut et correction"
+
+msgid "Stop audit"
+msgstr "Arrêter l’audit"
+
 msgid "Strip unnecessary metadata from generated files"
 msgstr "Supprimer les métadonnées inutiles des fichiers générés"
+
+msgid "The audit reads public HTML and local stylesheets, then probes detected image URLs with an Accept header for WebP and AVIF. JavaScript and browser image selection are outside this measurement."
+msgstr "L’audit lit le HTML public et les feuilles de style locales, puis teste les URL détectées avec un en-tête Accept pour WebP et AVIF. JavaScript et la sélection des images par le navigateur sont hors de ce périmètre."
+
+msgid "The audit request failed."
+msgstr "La requête d’audit a échoué."
+
+msgid "The delivery index could not be read."
+msgstr "La lecture de l’index de diffusion a échoué."
+
+msgid "The delivery index could not be saved."
+msgstr "L’enregistrement de l’index de diffusion a échoué."
+
+msgid "The delivery index is unavailable."
+msgstr "L’index de diffusion est indisponible."
+
+msgid "The document was unavailable or exceeded the audit limit."
+msgstr "Le document est indisponible ou dépasse la limite de taille de l’audit."
+
+msgid "The library counts attachments by their recorded format. The delivery rate uses confirmed image responses from the last HTTP audit."
+msgstr "La médiathèque compte les pièces jointes selon leur format enregistré. Le taux de diffusion repose sur les réponses d’images vérifiées lors du dernier audit HTTP."
 
 msgid "The limit applies to the longest side. Smaller images keep their dimensions."
 msgstr "La limite s’applique au côté le plus long. Les petites images gardent leurs dimensions."
@@ -301,6 +553,9 @@ msgstr "Le serveur ne peut pas encoder en %s. Les envois traités par le serveur
 msgid "The server could not encode an image file."
 msgstr "Le serveur n’a pas pu encoder un fichier image."
 
+msgid "The sitemap XML could not be read safely."
+msgstr "Impossible de lire le sitemap XML en toute sécurité."
+
 msgid "This media item is no longer available for editing."
 msgstr "Ce média ne peut plus être modifié."
 
@@ -310,14 +565,29 @@ msgstr "Indisponible"
 msgid "Unavailable on this device"
 msgstr "Indisponible sur cet appareil"
 
+msgid "Undetermined"
+msgstr "Statut indéterminé"
+
+msgid "Undo delivery corrections"
+msgstr "Annuler les corrections de diffusion"
+
+msgid "Undo delivery mappings where the original files remain available?"
+msgstr "Annuler les correspondances quand les fichiers d’origine sont disponibles ?"
+
 msgid "Uninstall"
 msgstr "Désinstallation"
 
 msgid "Uninstalling the plugin never deletes media files."
 msgstr "La désinstallation de l’extension conserve tous les fichiers médias."
 
+msgid "Unoptimized image"
+msgstr "Image non optimisée"
+
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
+
+msgid "Upload finalization is incomplete."
+msgstr "La finalisation du téléversement est incomplète."
 
 msgid "Upload limit"
 msgstr "Limite de téléversement"
@@ -327,6 +597,9 @@ msgstr "Utiliser WebP si AVIF est indisponible"
 
 msgid "Use browser processing when available"
 msgstr "Traiter les images dans le navigateur lorsque c’est possible"
+
+msgid "Verify the request in a browser."
+msgstr "Vérifiez la requête dans un navigateur."
 
 msgid "WebP and AVIF conversion can be enabled individually under General."
 msgstr "La conversion des fichiers WebP et AVIF se règle individuellement dans l’onglet Général."
@@ -355,6 +628,12 @@ msgstr "Répertoire des téléversements accessible en écriture"
 msgid "Write errors to the PHP log"
 msgstr "Consigner les erreurs dans le journal PHP"
 
+msgid "{pages} pages checked · {images} image references · {errors} documents unavailable or limited"
+msgstr "{pages} pages analysées · {images} références d’images · {errors} documents indisponibles ou partiels"
+
 msgid "{total} checked · {optimized} optimized · {restored} restored · {skipped} skipped · {errors} errors"
 msgstr "{total} vérifiées · {optimized} optimisées · {restored} restaurées · {skipped} ignorées · {errors} erreurs"
+
+msgid "{total} checked · {references} mapping changes · {metadata} metadata changes · {errors} errors"
+msgstr "{total} médias vérifiés · {references} changements de correspondance · {metadata} changements de métadonnées · {errors} erreurs"
 

@@ -15,10 +15,13 @@ final class LocalImages {
 	}
 
 	public static function path( string $relative ): ?string {
+		return self::path_in( $relative, wp_get_upload_dir()['basedir'] );
+	}
+
+	public static function path_in( string $relative, string $base ): ?string {
 		if ( '' === $relative || preg_match( '~(^|/)\.{1,2}(/|$)|[\\\\:\x00-\x1f]|^/|//~', $relative ) ) {
 			return null;
 		}
-		$base = wp_get_upload_dir()['basedir'];
 		if ( wp_is_stream( $base ) || ! is_dir( $base ) ) {
 			return null;
 		}

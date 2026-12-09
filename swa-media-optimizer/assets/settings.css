@@ -222,3 +222,7 @@
 	.swa-toggle input:checked + .swa-switch { background: Highlight; }
 	.swa-switch::before { background: Canvas; }
 }
+
+.swa-card textarea { box-sizing: border-box; display: block; width: 100%; margin: 6px 0 14px; }
+.swa-audit-table td { min-width: 105px; max-width: 260px; overflow-wrap: anywhere; white-space: pre-line; vertical-align: top; }
+.swa-audit-table td:first-child { min-width: 220px; }

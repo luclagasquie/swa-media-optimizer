@@ -38,6 +38,7 @@ function scenario( string $name, callable $test ): void {
 		return;
 	}
 	try {
+		update_option( Settings::OPTION, array_replace( Settings::defaults(), array( 'delivery_keep_urls' => false ) ) );
 		$test();
 		echo "PASS $name\n";
 	} catch ( Throwable $error ) {

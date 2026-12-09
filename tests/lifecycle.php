@@ -27,7 +27,7 @@ if ( ! is_plugin_active( $plugin ) ) {
 	exit( 1 );
 }
 
-update_option( Settings::OPTION, array_replace( Settings::defaults(), array( 'protect_weight' => false ) ) );
+update_option( Settings::OPTION, array_replace( Settings::defaults(), array( 'protect_weight' => false, 'delivery_keep_urls' => false ) ) );
 $file = wp_tempnam( 'swa-lifecycle.jpg' );
 imagejpeg( imagecreatetruecolor( 2500, 1300 ), $file, 92 );
 $id = media_handle_sideload( array( 'name' => 'swa-lifecycle.jpg', 'tmp_name' => $file ), 0 );

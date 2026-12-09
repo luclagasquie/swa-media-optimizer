@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- Index des anciennes URL et de leurs variantes vérifiées, avec prise en charge du HTML, des images responsives, des liens et du CSS généré pris en charge.
+- Migration progressive des journaux existants et réparation de la médiathèque en simulation ou en application.
+- Audit HTTP et export CSV des références détectées, avec vérification du type MIME et de la signature disponible.
+- Réglages de diffusion, tableau de bord et invalidation groupée des caches.
+- Conservation par défaut des anciennes URL lors des nouveaux envois. Rétablissement des références séparé de la restauration de la pièce jointe.
+
 ## 1.2.0
 
 - Mises à jour natives de WordPress à partir des versions stables de GitHub Releases.

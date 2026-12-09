@@ -8,6 +8,13 @@ $swa_remove_site_data = static function (): void {
 		delete_post_meta_by_key( '_swa_media_optimizer_upload' );
 		delete_post_meta_by_key( '_swa_media_optimizer_cleanup' );
 		delete_post_meta_by_key( '_swa_media_optimizer_revision' );
+		global $wpdb;
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}swa_delivery" );
+		delete_post_meta_by_key( '_swa_delivery_disabled' );
+		delete_post_meta_by_key( '_swa_delivery_disk_delta' );
+		foreach ( array( 'swa_delivery_schema', 'swa_delivery_migration', 'swa_delivery_repaired', 'swa_delivery_last_audit', 'swa_delivery_generation' ) as $option ) {
+			delete_option( $option );
+		}
 		delete_option( 'swa_media_optimizer' );
 	}
 };

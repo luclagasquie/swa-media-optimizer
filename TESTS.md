@@ -1,5 +1,45 @@
 # Rapport de validation
 
+## Diffusion 1.3.0
+
+Validation du 9 décembre 2026 sur des copies jetables WordPress 6.9 et 7.2, avec PHP 8.4.27 et SQLite.
+
+| Vérification | Résultat |
+| --- | --- |
+| Moteur de diffusion | 22 contrôles réussis sur chaque version de WordPress. Correspondances pleine taille et cadrages, URLs relatives, fragments CSS, srcset, sources responsive, lazy loading, lightbox, exclusion de page et fichiers optimisés absents. |
+| Migration et réparation | Simulation sans écriture de correspondances, réparation d’une miniature depuis le journal, idempotence, migration progressive, annulation des correspondances et restauration du média testées. |
+| Traitement existant | 21 scénarios réussis sur WordPress 6.9 et 24 sur la 7.2. Le test HEIC échoue également avec le ZIP v1.2.0 déjà publié dans le même environnement. WordPress ne sélectionne pas d’éditeur HEIC dans cette configuration. |
+| Elementor | Le callback REST PHP de type Closure passe sur les deux versions de WordPress. Le CSS généré, l’arrière-plan et l’attribut JSON de diaporama sont testés avec des fixtures Elementor. |
+| Cache et cycle de vie | Regroupement des purges vérifié par un hook de test. Désactivation, réactivation et les deux modes de désinstallation rejoués. |
+| HTTP et navigateur | Brave/Chromium affiche l’image AVIF sur la page locale. MIME et signature AVIF vérifiés sur la réponse, feuille CSS générée réécrite, audit fonctionnel avec fichier manquant, interface de l’audit vérifiée à 1440 et 390 px. |
+| Installation WordPress | Intégrité du ZIP et remplacement de la v1.2.0 publiée avec Plugin_Upgrader. Activation et réglages préservés. Suite de diffusion rejouée sur les fichiers installés. |
+| Mise à jour native | Réponse GitHub simulant v1.3.0 sur WordPress 7.2. Filtrage des offres, mise à jour automatique depuis la v1.2.0 publiée et conservation des réglages vérifiés. Les 22 contrôles de diffusion passent après installation du ZIP 1.3.0. |
+| Contrôles de syntaxe | Tous les fichiers PHP, scripts JavaScript et le catalogue français compilé ont été vérifiés. |
+
+### Référence de production
+
+La page d’accueil a été lue publiquement sur verslhorizon.fr. Elle contenait des références PNG et WebP ainsi que des feuilles CSS générées par LiteSpeed. Les trois sondes ci-dessous ont envoyé \`Accept: image/avif,image/webp,image/*;q=0.8\`. Les réponses HTTP 206 ont livré l’intégralité des trois petits fichiers demandés dans cet échantillon.
+
+| Fichier | Type HTTP et signature | Octets reçus |
+| --- | --- | ---: |
+| \`uploads/2024/05/53.png\` | \`image/png\`, PNG 502 × 325 | 5 864 |
+| \`uploads/2021/02/carte-de-visite-rectangle-42.png\` | \`image/png\`, PNG 502 × 325 | 5 866 |
+| \`uploads/2024/05/swa-1777-IzSf3PKW5BoF-0.webp\` | \`image/webp\`, RIFF WebP | 3 178 |
+
+Ce relevé porte sur des ressources accessibles publiquement. Leur rattachement exact aux journaux de la médiathèque du site reste à vérifier côté WordPress. Le site de production est resté en lecture seule.
+
+### Couverture restante
+
+Les intégrations complètes Elementor et Elementor Pro, Bricks, EtchWP, WooCommerce, les extensions de cache réelles, un audit de sitemap à grande échelle, PHP 8.1 et le multisite restent à valider sur des installations représentatives. Le tag v1.2.0 publié appartient à la version qui introduisait les mises à jour GitHub.
+
+Pour rejouer les contrôles de diffusion sur une instance jetable autorisée :
+
+\`\`\`sh
+php tests/delivery.php /chemin/vers/wordpress
+\`\`\`
+
+## Historique des validations précédentes
+
 9 décembre 2026. Vérifications effectuées sur des installations WordPress locales jetables, sous macOS avec PHP 8.4.27 et SQLite. Aucun site client n’a été utilisé.
 
 ## Résultats

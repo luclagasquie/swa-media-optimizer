@@ -29,6 +29,15 @@ final class Settings {
 			'log_errors'          => false,
 			'disabled_sizes'      => array(),
 			'delete_plugin_data'  => false,
+			'delivery_enabled'    => true,
+			'delivery_builders'   => true,
+			'delivery_auto'       => true,
+			'delivery_purge'      => true,
+			'delivery_keep_urls'  => true,
+			'delivery_diagnostic' => false,
+			'delivery_log'        => 'off',
+			'delivery_exclude_files' => array(),
+			'delivery_exclude_pages' => array(),
 		);
 	}
 
@@ -55,7 +64,7 @@ final class Settings {
 			}
 		}
 
-		foreach ( array( 'format' => array( 'webp', 'avif', 'original' ), 'fallback' => array( 'webp', 'original', 'report' ) ) as $key => $choices ) {
+		foreach ( array( 'format' => array( 'webp', 'avif', 'original' ), 'fallback' => array( 'webp', 'original', 'report' ), 'delivery_log' => array( 'off', 'errors', 'changes' ) ) as $key => $choices ) {
 			if ( isset( $input[ $key ] ) && in_array( $input[ $key ], $choices, true ) ) {
 				$current[ $key ] = $input[ $key ];
 			}
@@ -79,6 +88,20 @@ final class Settings {
 
 		$mimes = is_string( $input['excluded_mimes'] ?? null ) ? preg_split( '/[\s,]+/', strtolower( $input['excluded_mimes'] ) ) : array();
 		$current['excluded_mimes'] = array_values( array_unique( array_filter( $mimes, static fn( $mime ) => preg_match( '~^image/[a-z0-9][a-z0-9.+-]{0,62}$~D', $mime ) ) ) );
+
+		foreach ( array( 'files', 'pages' ) as $type ) {
+			$key = 'delivery_exclude_' . $type;
+			if ( is_string( $input[ $key ] ?? null ) ) {
+				$paths = preg_split( '/\R/', substr( $input[ $key ], 0, 10000 ) );
+				$current[ $key ] = array_values( array_unique( array_filter( array_map( static function ( string $path ) use ( $type ): string {
+					$path = rawurldecode( trim( $path ) );
+					if ( '' === $path || preg_match( '~[\\\\:\x00-\x1f?#]|(^|/)\.{1,2}(/|$)|//~', $path ) ) {
+						return '';
+					}
+					return 'pages' === $type ? '/' . ltrim( $path, '/' ) : ltrim( $path, '/' );
+				}, $paths ) ) ) );
+			}
+		}
 
 		return $current;
 	}

@@ -519,10 +519,13 @@ final class Processing {
 		if ( ! update_post_meta( $id, self::RECORD, $summary ) ) {
 			return;
 		}
-		if ( ! $record['animated'] && $this->cleanup->run( $id, $metadata, $main, $record, Settings::get() ) ) {
+		$settings = Settings::get();
+		if ( ! $settings['delivery_keep_urls'] && ! $record['animated'] && $this->cleanup->run( $id, $metadata, $main, $record, $settings ) ) {
 			$summary['original_removed'] = true;
 			update_post_meta( $id, self::RECORD, $summary );
 		}
+
+		do_action( 'swa_media_optimizer_upload_finished', $id );
 
 		$rejected = $this->rejected[ get_current_blog_id() ][ $id ] ?? null;
 		if ( $rejected ) {

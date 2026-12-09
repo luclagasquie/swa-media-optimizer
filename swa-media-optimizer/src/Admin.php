@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 final class Admin {
 	private string $screen = '';
 
-	public function __construct( private string $plugin_file, private MediaActions $media_actions ) {}
+	public function __construct( private string $plugin_file, private MediaActions $media_actions, private DeliveryAdmin $delivery_admin ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -34,6 +34,7 @@ final class Admin {
 	public function assets( string $hook ): void {
 		if ( $this->screen === $hook ) {
 			$this->media_actions->assets();
+			$this->delivery_admin->assets();
 			wp_enqueue_style( 'swa-media-optimizer', plugins_url( 'assets/settings.css', $this->plugin_file ), array(), VERSION );
 			wp_enqueue_script( 'swa-media-optimizer', plugins_url( 'assets/settings.js', $this->plugin_file ), array(), VERSION, true );
 		}
@@ -88,9 +89,12 @@ final class Admin {
 				</div>
 
 				<nav class="swa-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'swa-media-optimizer' ); ?>">
+					<a href="#swa-dashboard"><?php esc_html_e( 'Dashboard', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-general"><?php esc_html_e( 'General', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-advanced"><?php esc_html_e( 'Advanced', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-batch"><?php esc_html_e( 'Media library', 'swa-media-optimizer' ); ?></a>
+					<a href="#swa-delivery"><?php esc_html_e( 'Delivery', 'swa-media-optimizer' ); ?></a>
+					<a href="#swa-audit"><?php esc_html_e( 'Delivery audit', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-diagnostics"><?php esc_html_e( 'Diagnostics', 'swa-media-optimizer' ); ?></a>
 				</nav>
 
@@ -215,6 +219,37 @@ final class Admin {
 						</div>
 					</div>
 				</section>
+
+				<?php $this->delivery_admin->dashboard(); ?>
+				<section id="swa-delivery" class="swa-panel">
+					<div class="swa-card">
+						<h2><?php esc_html_e( 'Automatic delivery', 'swa-media-optimizer' ); ?></h2>
+						<?php
+						$this->toggle( 'delivery_enabled', __( 'Serve verified optimized variants', 'swa-media-optimizer' ), $s );
+						$this->toggle( 'delivery_builders', __( 'Page builder compatibility', 'swa-media-optimizer' ), $s );
+						$this->toggle( 'delivery_auto', __( 'Index references after optimization', 'swa-media-optimizer' ), $s );
+						$this->toggle( 'delivery_purge', __( 'Automatically invalidate supported caches', 'swa-media-optimizer' ), $s );
+						$this->toggle( 'delivery_keep_urls', __( 'Keep historical URLs working', 'swa-media-optimizer' ), $s );
+						?>
+						<p><?php esc_html_e( 'Historical files are preserved by default. Some servers handle requests for missing images before WordPress can redirect them.', 'swa-media-optimizer' ); ?></p>
+					</div>
+					<div class="swa-card">
+						<h2><?php esc_html_e( 'Exclusions and diagnostics', 'swa-media-optimizer' ); ?></h2>
+						<p><?php esc_html_e( 'One path per line. End a directory path with a slash to exclude its contents.', 'swa-media-optimizer' ); ?></p>
+						<label for="swa-delivery-exclude-files"><?php esc_html_e( 'Files or directories relative to uploads', 'swa-media-optimizer' ); ?></label>
+						<textarea id="swa-delivery-exclude-files" name="swa_media_optimizer[delivery_exclude_files]" rows="3"><?php echo esc_textarea( implode( "
+", $s['delivery_exclude_files'] ) ); ?></textarea>
+						<label for="swa-delivery-exclude-pages"><?php esc_html_e( 'Page paths relative to the domain', 'swa-media-optimizer' ); ?></label>
+						<textarea id="swa-delivery-exclude-pages" name="swa_media_optimizer[delivery_exclude_pages]" rows="3"><?php echo esc_textarea( implode( "
+", $s['delivery_exclude_pages'] ) ); ?></textarea>
+						<label for="swa-delivery_log"><?php esc_html_e( 'Delivery logging', 'swa-media-optimizer' ); ?></label>
+						<?php
+						$this->select( 'delivery_log', array( 'off' => __( 'Disabled', 'swa-media-optimizer' ), 'errors' => __( 'Errors', 'swa-media-optimizer' ), 'changes' => __( 'Changes and errors', 'swa-media-optimizer' ) ), $s['delivery_log'] );
+						$this->toggle( 'delivery_diagnostic', __( 'Show HTTP diagnostics in the audit', 'swa-media-optimizer' ), $s );
+						?>
+					</div>
+				</section>
+				<?php $this->delivery_admin->panel(); ?>
 
 				<section id="swa-diagnostics" class="swa-panel" aria-label="<?php esc_attr_e( 'Diagnostics', 'swa-media-optimizer' ); ?>">
 					<div class="swa-card swa-wide">
