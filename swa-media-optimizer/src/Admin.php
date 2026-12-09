@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 final class Admin {
 	private string $screen = '';
 
-	public function __construct( private string $plugin_file ) {}
+	public function __construct( private string $plugin_file, private MediaActions $media_actions ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -33,6 +33,7 @@ final class Admin {
 
 	public function assets( string $hook ): void {
 		if ( $this->screen === $hook ) {
+			$this->media_actions->assets();
 			wp_enqueue_style( 'swa-media-optimizer', plugins_url( 'assets/settings.css', $this->plugin_file ), array(), VERSION );
 			wp_enqueue_script( 'swa-media-optimizer', plugins_url( 'assets/settings.js', $this->plugin_file ), array(), VERSION, true );
 		}
@@ -89,6 +90,7 @@ final class Admin {
 				<nav class="swa-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'swa-media-optimizer' ); ?>">
 					<a href="#swa-general"><?php esc_html_e( 'General', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-advanced"><?php esc_html_e( 'Advanced', 'swa-media-optimizer' ); ?></a>
+					<a href="#swa-batch"><?php esc_html_e( 'Media library', 'swa-media-optimizer' ); ?></a>
 					<a href="#swa-diagnostics"><?php esc_html_e( 'Diagnostics', 'swa-media-optimizer' ); ?></a>
 				</nav>
 
@@ -234,6 +236,8 @@ final class Admin {
 					</div>
 				</section>
 
+				<?php $this->media_actions->panel(); ?>
+
 				<footer class="swa-actions">
 					<button class="button button-primary" type="submit"><?php esc_html_e( 'Save changes', 'swa-media-optimizer' ); ?></button>
 					<button class="button swa-reset" type="submit" name="swa_media_optimizer[reset]" value="1" formnovalidate hidden><?php esc_html_e( 'Restore defaults', 'swa-media-optimizer' ); ?></button>
@@ -325,8 +329,12 @@ final class Admin {
 	}
 
 	public function media_details( array $fields, \WP_Post $post ): array {
+		$controls = $this->media_actions->controls( $post );
 		$record = get_post_meta( $post->ID, Processing::RECORD, true );
 		if ( ! is_array( $record ) || ! isset( $record['mime'], $record['width'], $record['height'], $record['bytes'] ) ) {
+			if ( $controls ) {
+				$fields['swa-media-optimizer'] = array( 'label' => 'Media Optimizer', 'input' => 'html', 'html' => $controls );
+			}
 			return $fields;
 		}
 		$metadata = wp_get_attachment_metadata( $post->ID );
@@ -357,7 +365,7 @@ final class Admin {
 		foreach ( $rows as $label => $value ) {
 			$html .= '<dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd>';
 		}
-		$fields['swa-media-optimizer'] = array( 'label' => 'Media Optimizer', 'input' => 'html', 'html' => $html . '</dl>' );
+		$fields['swa-media-optimizer'] = array( 'label' => 'Media Optimizer', 'input' => 'html', 'html' => $html . '</dl>' . $controls );
 		return $fields;
 	}
 
