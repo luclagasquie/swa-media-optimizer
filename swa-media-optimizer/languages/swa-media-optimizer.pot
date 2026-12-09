@@ -1,0 +1,273 @@
+msgid ""
+msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.0.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "%d px"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "After resizing"
+msgstr ""
+
+msgid "Automatic optimization"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Basic browser requirements met. Upload screen isolation has not been verified."
+msgstr ""
+
+msgid "Browser document isolation support"
+msgstr ""
+
+msgid "Browser runtime"
+msgstr ""
+
+msgid "Choose the format to use for converted images."
+msgstr ""
+
+msgid "Clipboard unavailable. Select and copy the report."
+msgstr ""
+
+msgid "Compression quality"
+msgstr ""
+
+msgid "Conversion"
+msgstr ""
+
+msgid "Copy diagnostics"
+msgstr ""
+
+msgid "Crop"
+msgstr ""
+
+msgid "Current file"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Custom size in pixels"
+msgstr ""
+
+msgid "Diagnostics"
+msgstr ""
+
+msgid "Diagnostics copied."
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Disabling a size affects future uploads. Your theme, WooCommerce or page builder may rely on it."
+msgstr ""
+
+msgid "Double optimization is possible with these active plugins."
+msgstr ""
+
+msgid "Développé par Luc Lagasquie — Studio We Are"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Enter a whole number between %1$d and %2$d. The previous value was kept."
+msgstr ""
+
+msgid "Environment"
+msgstr ""
+
+msgid "Example image"
+msgstr ""
+
+msgid "Excluded MIME types, separated by spaces or commas"
+msgstr ""
+
+msgid "Exclusions"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Generation"
+msgstr ""
+
+msgid "Height"
+msgstr ""
+
+msgid "Ignore files smaller than this size (KB)"
+msgstr ""
+
+msgid "Intermediate image sizes"
+msgstr ""
+
+msgid "Keep original files"
+msgstr ""
+
+msgid "Keep the source format"
+msgstr ""
+
+msgid "Keep the source if conversion increases file size"
+msgstr ""
+
+msgid "Main file optimized"
+msgstr ""
+
+msgid "Main file retained"
+msgstr ""
+
+msgid "Main file savings"
+msgstr ""
+
+msgid "Maximum dimensions"
+msgstr ""
+
+msgid "No limit"
+msgstr ""
+
+msgid "None detected"
+msgstr ""
+
+msgid "Not verified"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Original file available"
+msgstr ""
+
+msgid "Original files"
+msgstr ""
+
+msgid "Original format"
+msgstr ""
+
+msgid "Output format"
+msgstr ""
+
+msgid "PHP memory limit"
+msgstr ""
+
+msgid "Potential conflicts"
+msgstr ""
+
+msgid "Preserve animations"
+msgstr ""
+
+msgid "Processing"
+msgstr ""
+
+msgid "Processing has not been confirmed"
+msgstr ""
+
+msgid "Recommended %d"
+msgstr ""
+
+msgid "Remove plugin settings and diagnostic metadata on uninstall"
+msgstr ""
+
+msgid "Replaced original deleted"
+msgstr ""
+
+msgid "Restore all default settings?"
+msgstr ""
+
+msgid "Restore defaults"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Server AVIF encoding"
+msgstr ""
+
+msgid "Server HEIC decoding"
+msgstr ""
+
+msgid "Server WebP encoding"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings sections"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Skip conversion and report the incompatibility"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Source formats to convert"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Strip unnecessary metadata from generated files"
+msgstr ""
+
+msgid "The limit applies to the longest side. Smaller images keep their dimensions."
+msgstr ""
+
+msgid "The selected encoder was unavailable on the server."
+msgstr ""
+
+msgid "The server cannot encode %s. Server uploads use the fallback settings."
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "Unavailable on this device"
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Uninstalling the plugin never deletes media files."
+msgstr ""
+
+msgid "Unsaved changes"
+msgstr ""
+
+msgid "Upload limit"
+msgstr ""
+
+msgid "Use WebP when AVIF is unavailable"
+msgstr ""
+
+msgid "Use browser processing when available"
+msgstr ""
+
+msgid "WebP and AVIF conversion can be enabled individually under General."
+msgstr ""
+
+msgid "When the server cannot encode the selected format"
+msgstr ""
+
+msgid "When this option is disabled, replaced original files are permanently deleted after optimization. Their original resolution or format can no longer be restored from WordPress."
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "WordPress JPEG editor"
+msgstr ""
+
+msgid "WordPress client-side processing"
+msgstr ""
+
+msgid "Writable uploads directory"
+msgstr ""
+
+msgid "Write errors to the PHP log"
+msgstr ""
+
