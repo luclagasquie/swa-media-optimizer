@@ -3,14 +3,14 @@ Tags: media, images, webp, avif, optimization
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 
-Optimisation des nouvelles images WordPress. Développé par Luc Lagasquie — Studio We Are
+Optimisation des nouveaux envois et des images déjà en médiathèque WordPress. Développé par Luc Lagasquie — Studio We Are
 
 == Installation ==
 
 1. Dans WordPress, ouvrez Extensions → Ajouter une extension → Téléverser une extension.
-2. Choisissez l’archive swa-media-optimizer-1.0.0.zip et activez l’extension.
+2. Choisissez l’archive swa-media-optimizer-1.1.0.zip et activez l’extension.
 3. Ouvrez Réglages → Media Optimizer, ou utilisez le lien Réglages dans la liste des extensions.
 
 == Utilisation ==
@@ -21,9 +21,24 @@ Activez « Conserver les fichiers originaux » si vous souhaitez pouvoir retrouv
 
 L’onglet Avancé permet de définir les solutions de secours et d’ajuster les tailles intermédiaires des futurs envois. L’onglet Diagnostics affiche les capacités du serveur et les prérequis du navigateur. Les informations disponibles sur un média figurent dans son détail.
 
+== Images déjà en médiathèque ==
+
+Dans Réglages → Media Optimizer → Médiathèque, lancez « Optimiser la médiathèque » après avoir enregistré vos réglages. Le traitement utilise le moteur du serveur et avance une image à la fois. Vous pouvez mettre le lot en pause et le reprendre dans le même onglet, y compris après un rechargement. Le résumé indique les images optimisées, restaurées, ignorées et en erreur.
+
+Dans la fiche d’une image, utilisez « Optimiser l’image » ou « Restaurer la version précédente ». Pour rétablir les images traitées en une seule opération, utilisez « Restaurer les images traitées » dans l’onglet Médiathèque. Le retour arrière rétablit la version du média juste avant son optimisation. Il est disponible pour les traitements manuels et par lot de cette version.
+
+Les médias traités manuellement utilisent les réglages enregistrés de format, de dimensions, de qualité et d’éligibilité. Les miniatures existantes sont traitées avec leur cadrage. Le réglage de conservation des originaux s’applique aux nouveaux envois. Le traitement rétrospectif conserve les deux jeux de fichiers pour préserver les URL publiées, y compris après restauration. Cela occupe plus de place sur le disque.
+
+Les images identifiées par WordPress dans les contenus publiés peuvent servir la version optimisée au rendu. Les URL directes, les images dont le HTML fournit déjà un srcset personnalisé et les intégrations qui contournent le rendu WordPress conservent leurs références. Le traitement porte sur les fichiers locaux accompagnés de métadonnées WordPress cohérentes.
+
 La désactivation arrête l’optimisation des prochains envois. La désinstallation conserve les médias. L’option de désinstallation permet de supprimer les réglages et les métadonnées propres à l’extension.
 
 == Changelog ==
+
+= 1.1.0 =
+* Optimisation et restauration par lot de la médiathèque existante.
+* Optimisation et restauration depuis la fiche d’une image.
+* Diffusion des variantes optimisées dans le rendu des images identifiées par WordPress, avec maintien des URL publiées.
 
 = 1.0.0 =
 * Optimisation des nouveaux médias avec les éditeurs d’images et la médiathèque WordPress.
