@@ -15,6 +15,7 @@
 	const preview = screen.querySelector('#swa-preview-result');
 	const dirty = screen.querySelector('#swa-dirty');
 	screen.querySelector('.swa-reset').hidden = false;
+	const actions = screen.querySelector('.swa-actions');
 	const tabs = [...screen.querySelectorAll('.swa-tabs a')];
 	const panels = [...screen.querySelectorAll('.swa-panel')];
 	const formatter = new Intl.NumberFormat(document.documentElement.lang || undefined);
@@ -23,6 +24,7 @@
 
 	function showPanel(hash) {
 		const selected = panels.find((panel) => `#${panel.id}` === hash) || panels[0];
+		actions.hidden = selected.id === 'swa-batch';
 		for (const panel of panels) {
 			panel.hidden = panel !== selected;
 		}

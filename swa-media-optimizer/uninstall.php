@@ -7,6 +7,7 @@ $swa_remove_site_data = static function (): void {
 	if ( is_array( $options ) && ! empty( $options['delete_plugin_data'] ) ) {
 		delete_post_meta_by_key( '_swa_media_optimizer_upload' );
 		delete_post_meta_by_key( '_swa_media_optimizer_cleanup' );
+		delete_post_meta_by_key( '_swa_media_optimizer_revision' );
 		delete_option( 'swa_media_optimizer' );
 	}
 };

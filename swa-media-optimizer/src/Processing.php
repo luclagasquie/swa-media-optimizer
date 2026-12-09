@@ -464,9 +464,18 @@ final class Processing {
 			}
 		}
 
-		$controller = $handler['callback'][0] ?? null;
-		$post = $refresh ? get_post( $id ) : null;
-		if ( $post && $controller instanceof \WP_REST_Attachments_Controller ) {
+		if ( ! $refresh ) {
+			return $response;
+		}
+
+		$callback = $handler['callback'] ?? null;
+		$controller = is_array( $callback ) ? ( $callback[0] ?? null ) : null;
+		if ( ! $controller instanceof \WP_REST_Attachments_Controller ) {
+			return $response;
+		}
+
+		$post = get_post( $id );
+		if ( $post ) {
 			$read = new \WP_REST_Request( 'GET', '/wp/v2/media/' . $id );
 			$read['context'] = 'edit';
 			$read['_fields'] = $request['_fields'];

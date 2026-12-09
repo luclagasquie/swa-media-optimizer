@@ -1,13 +1,22 @@
 msgid ""
-msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.0.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: Studio We Are Media Optimizer 1.1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid "%d px"
+msgstr ""
+
+msgid "A file needed for restoration is missing."
+msgstr ""
+
+msgid "A local media file is unavailable."
 msgstr ""
 
 msgid "Advanced"
 msgstr ""
 
 msgid "After resizing"
+msgstr ""
+
+msgid "Apply your saved settings to existing images. Processing runs while this page is open."
 msgstr ""
 
 msgid "Automatic optimization"
@@ -17,6 +26,12 @@ msgid "Available"
 msgstr ""
 
 msgid "Basic browser requirements met. Upload screen isolation has not been verified."
+msgstr ""
+
+msgid "Batch complete."
+msgstr ""
+
+msgid "Batch processing"
 msgstr ""
 
 msgid "Browser document isolation support"
@@ -100,6 +115,12 @@ msgstr ""
 msgid "Ignore files smaller than this size (KB)"
 msgstr ""
 
+msgid "Image optimized."
+msgstr ""
+
+msgid "Image skipped. It is already processed, ineligible or would gain no benefit."
+msgstr ""
+
 msgid "Intermediate image sizes"
 msgstr ""
 
@@ -124,6 +145,12 @@ msgstr ""
 msgid "Maximum dimensions"
 msgstr ""
 
+msgid "Media library"
+msgstr ""
+
+msgid "Media processing is already in progress. Try again shortly."
+msgstr ""
+
 msgid "No limit"
 msgstr ""
 
@@ -131,6 +158,15 @@ msgid "None detected"
 msgstr ""
 
 msgid "Not verified"
+msgstr ""
+
+msgid "Optimize existing images using the saved settings?"
+msgstr ""
+
+msgid "Optimize image"
+msgstr ""
+
+msgid "Optimize the media library"
 msgstr ""
 
 msgid "Original"
@@ -151,10 +187,22 @@ msgstr ""
 msgid "PHP memory limit"
 msgstr ""
 
+msgid "Pause batch"
+msgstr ""
+
+msgid "Paused. You can resume this batch."
+msgstr ""
+
 msgid "Potential conflicts"
 msgstr ""
 
 msgid "Preserve animations"
+msgstr ""
+
+msgid "Previous files stay on disk so published URLs keep working and you can restore the media library version."
+msgstr ""
+
+msgid "Previous version restored."
 msgstr ""
 
 msgid "Processing"
@@ -163,7 +211,13 @@ msgstr ""
 msgid "Processing has not been confirmed"
 msgstr ""
 
+msgid "Processing…"
+msgstr ""
+
 msgid "Recommended %d"
+msgstr ""
+
+msgid "Reload the page to renew your session and resume."
 msgstr ""
 
 msgid "Remove plugin settings and diagnostic metadata on uninstall"
@@ -176,6 +230,21 @@ msgid "Restore all default settings?"
 msgstr ""
 
 msgid "Restore defaults"
+msgstr ""
+
+msgid "Restore images processed by the media library tools?"
+msgstr ""
+
+msgid "Restore previous version"
+msgstr ""
+
+msgid "Restore processed images"
+msgstr ""
+
+msgid "Restore the previous files for this image?"
+msgstr ""
+
+msgid "Resume batch"
 msgstr ""
 
 msgid "Save changes"
@@ -217,10 +286,22 @@ msgstr ""
 msgid "The limit applies to the longest side. Smaller images keep their dimensions."
 msgstr ""
 
+msgid "The media changed after processing began. Its current state was preserved."
+msgstr ""
+
+msgid "The request failed. Please try again."
+msgstr ""
+
 msgid "The selected encoder was unavailable on the server."
 msgstr ""
 
 msgid "The server cannot encode %s. Server uploads use the fallback settings."
+msgstr ""
+
+msgid "The server could not encode an image file."
+msgstr ""
+
+msgid "This media item is no longer available for editing."
 msgstr ""
 
 msgid "Unavailable"
@@ -265,9 +346,15 @@ msgstr ""
 msgid "WordPress client-side processing"
 msgstr ""
 
+msgid "WordPress could not save the media changes. You can retry the operation."
+msgstr ""
+
 msgid "Writable uploads directory"
 msgstr ""
 
 msgid "Write errors to the PHP log"
+msgstr ""
+
+msgid "{total} checked · {optimized} optimized · {restored} restored · {skipped} skipped · {errors} errors"
 msgstr ""
 

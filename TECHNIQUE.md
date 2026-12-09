@@ -26,3 +26,11 @@ Une intégration externe peut mettre son veto à la suppression via le filtre `s
 - La protection du poids concerne le fichier principal lorsque ses dimensions sont conservées et que l’orientation n’impose aucune correction. Les miniatures existantes ou plus légères restent servies par WordPress. Les imports qui copient déjà les fichiers et contournent les hooks de téléversement sont hors traitement.
 - Les noms et les limites sont gérés par site. Les fichiers placés sur un système sans verrouillage local vérifiable ou sous gestion d’un fournisseur externe nécessitent une politique de conservation adaptée. Un journal local à la pièce jointe permet de retirer un pointeur obsolète à la prochaine lecture des métadonnées dans l’administration, en REST ou en ligne de commande si la requête s’interrompt après la suppression physique. Cette récupération n’efface aucun fichier. La suppression d’un original est irréversible.
 - La couverture réelle des tests, y compris les environnements et constructeurs non testés, figure dans le rapport.
+
+## Traitement rétrospectif
+
+Le lot parcourt les pièces jointes par identifiant, par pages de 25, jusqu’à une borne fixée au lancement. Chaque image utilise une requête AJAX dédiée et les réglages serveur enregistrés. La progression se conserve dans le même onglet. Les opérations requièrent les droits d’envoi et d’édition du média. L’exécution par lot est réservée aux administrateurs.
+
+Les fichiers optimisés sont écrits à côté des sources puis validés avant publication. Une révision conserve le pointeur du fichier, le type MIME et les métadonnées avant et après traitement. En cas d’écriture interrompue, une nouvelle requête vérifie l’état enregistré avant de reprendre. Une restauration vérifie la présence des fichiers précédents et respecte les modifications indépendantes du média. Les fichiers restent disponibles sous leurs URL après une optimisation ou une restauration.
+
+WordPress utilise les nouvelles références pour les appels à la médiathèque. Le filtre de rendu remplace également la source d’une image identifiée par son ID lorsque la source correspond à un ancien fichier local de cette révision. Il laisse en place les balises comportant déjà un jeu de sources personnalisé. Le contenu stocké, les liens vers les fichiers et les réglages externes de diffusion restent intacts.

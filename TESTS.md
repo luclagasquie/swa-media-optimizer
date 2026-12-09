@@ -54,3 +54,14 @@ php tests/lifecycle.php /chemin/vers/wordpress purge
 Le test AVIF de secours nécessite une installation GD sans AVIF. Les tests navigateur sont optionnels pour le développement local et utilisent Playwright. Fournir l’URL locale, les identifiants de test et le chemin d’un JPEG paysage de plus de 1920 px via `SWA_BASE_URL`, `SWA_TEST_USER`, `SWA_TEST_PASSWORD` et `SWA_BROWSER_JPEG`, puis appeler `node tests/browser.mjs chromium`, `node tests/browser.mjs firefox` ou `node tests/browser.mjs webkit`.
 
 Pour le test concurrent, servir le site jetable avec plusieurs workers. Fournir également `SWA_APPLICATION_PASSWORD_FILE`, chemin vers un fichier local contenant le mot de passe d’application de l’utilisateur de test, puis exécuter `node tests/concurrency.mjs`.
+
+## Vérifications de la version 1.1.0
+
+| Vérification | Résultat |
+| --- | --- |
+| WordPress 6.9 et 7.2 | Optimisation d’un JPEG déjà en médiathèque et de ses miniatures, WebP et srcset au rendu du contenu publié, anciens fichiers inchangés, restauration et rejeu |
+| Reprise et modifications concurrentes | Écriture des métadonnées bloquée puis reprise, conservation d’une modification indépendante, média externalisé ignoré |
+| Archive 1.1.0 décompressée dans WordPress 7.2 | Intégrité du ZIP, validation du nonce, pagination du lot, actions individuelles et restauration par lot via les requêtes WordPress |
+| JavaScript | Pause, reprise après rechargement, optimisation et restauration individuelles avec un DOM simulé |
+
+Le navigateur complet n’a pas pu être démarré dans cet environnement. Dans la suite de régression, seul le scénario HEIC est bloqué sur les deux versions de WordPress. L’extension Imagick de ce PHP annonce `@PACKAGE_VERSION@` au lieu d’un numéro de version et l’éditeur WordPress la rejette.
